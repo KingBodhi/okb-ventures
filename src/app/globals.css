@@ -1,26 +1,392 @@
 @import "tailwindcss";
 
 :root {
+  /* Core */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0a0a0a;
+
+  /* Gold Palette */
+  --gold: #B4914C;
+  --gold-light: #D4B978;
+  --gold-dark: #8B6F3A;
+  --gold-muted: #C9B896;
+
+  /* Neutrals */
+  --muted: #FAFAF8;
+  --muted-foreground: #71717A;
+  --border: #E4E4E7;
+
+  /* Dark Section */
+  --dark-bg: #0a0a0a;
+  --dark-muted: #1a1a1a;
+  --dark-border: #2a2a2a;
+
+  /* Admin Panel */
+  --admin-bg: #f8fafc;
+  --admin-muted: #f1f5f9;
+  --admin-border: #e2e8f0;
+  --admin-accent: #3b82f6;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-gold-muted: var(--gold-muted);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-dark-bg: var(--dark-bg);
+  --color-dark-muted: var(--dark-muted);
+  --color-dark-border: var(--dark-border);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Cinzel font class */
+.font-cinzel {
+  font-family: var(--font-serif), Georgia, 'Times New Roman', serif;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+.heading-xl {
+  font-size: 3rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.heading-lg {
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.heading-md {
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  font-weight: 400;
+}
+
+.text-lead {
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+
+/* ============================================
+   DECORATIVE ELEMENTS
+   ============================================ */
+
+.heading-divider {
+  width: 60px;
+  height: 2px;
+  background-color: var(--gold);
+  margin: 1rem auto 2rem;
+}
+
+.heading-divider-left {
+  width: 60px;
+  height: 2px;
+  background-color: var(--gold);
+  margin: 1rem 0 2rem;
+}
+
+.gold-border-left {
+  border-left: 4px solid var(--gold);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn-primary {
+  background-color: var(--gold);
+  color: white;
+  padding: 0.875rem 2.5rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  transition: all 0.3s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--gold-dark);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  padding: 0.875rem 2.5rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background-color: var(--gold);
+  color: white;
+}
+
+/* Dark section button variants */
+.dark-section .btn-outline {
+  color: var(--gold-light);
+  border-color: var(--gold-light);
+}
+
+.dark-section .btn-outline:hover {
+  background-color: var(--gold-light);
+  color: var(--dark-bg);
+}
+
+.btn-white {
+  background-color: white;
+  color: var(--dark-bg);
+  padding: 0.875rem 2.5rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  transition: all 0.3s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-white:hover {
+  background-color: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   FORM STYLING
+   ============================================ */
+
+input, textarea, select {
+  border: 1px solid var(--border);
+  padding: 0.875rem 1rem;
+  width: 100%;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+  background-color: white;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+/* Dark section form variants */
+.dark-section input,
+.dark-section textarea,
+.dark-section select {
+  background-color: var(--dark-muted);
+  border-color: var(--dark-border);
+  color: white;
+}
+
+.dark-section input:focus,
+.dark-section textarea:focus,
+.dark-section select:focus {
+  border-color: var(--gold-light);
+}
+
+.dark-section input::placeholder,
+.dark-section textarea::placeholder {
+  color: var(--muted-foreground);
+}
+
+/* ============================================
+   SECTION THEMES
+   ============================================ */
+
+.section-light {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.section-muted {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+
+.section-dark {
+  background-color: var(--dark-bg);
+  color: white;
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+
+.venture-card {
+  background-color: white;
+  border-left: 4px solid var(--gold);
+  padding: 2rem;
+  transition: all 0.3s;
+}
+
+.venture-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.venture-card-dark {
+  background-color: var(--dark-muted);
+  border: 1px solid var(--dark-border);
+  padding: 2rem;
+  transition: all 0.3s;
+}
+
+.venture-card-dark:hover {
+  border-color: var(--gold);
+}
+
+/* ============================================
+   STATUS BADGES
+   ============================================ */
+
+.badge-active {
+  background-color: var(--gold);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.badge-building {
+  background-color: transparent;
+  color: var(--gold-light);
+  border: 1px solid var(--gold-light);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.badge-exited {
+  background-color: var(--muted-foreground);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.badge-seed {
+  background-color: #10b981;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.badge-series-a {
+  background-color: #3b82f6;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.badge-growth {
+  background-color: #8b5cf6;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-delay-100 {
+  animation-delay: 0.1s;
+}
+
+.animate-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animate-delay-300 {
+  animation-delay: 0.3s;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.text-gold {
+  color: var(--gold);
+}
+
+.text-gold-light {
+  color: var(--gold-light);
+}
+
+.bg-gold {
+  background-color: var(--gold);
+}
+
+.border-gold {
+  border-color: var(--gold);
+}
+
+.hover-lift {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
 }
